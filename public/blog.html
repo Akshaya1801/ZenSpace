@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSpace | Wellness Blog</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/0820e73b74.js" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2d0b2d, #4a1a4a, #2d0b2d, #1a0a2e, #4a1a4a);
+            background-attachment: fixed;
+            padding-top: 80px;
+        }
+        nav {
+            background: linear-gradient(135deg, #3d0b3d, #2d0b2d, #3d0b3d);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(192, 132, 252, 0.3);
+        }
+        .logo { color: #f0a0f0; font-size: 28px; font-weight: bold; font-family: 'Playfair Display', serif; }
+        .logo i { margin-right: 10px; color: #d98cd9; }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { color: #e8c8e8; text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 15px; transition: all 0.3s; }
+        .nav-links a i { margin-right: 8px; }
+        .nav-links a:hover { background: linear-gradient(135deg, #9b59b6, #8e44ad); border-radius: 30px; color: white; transform: translateY(-2px); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .page-title { text-align: center; color: #f0c8f0; margin-bottom: 40px; font-family: 'Playfair Display', serif; }
+        .blog-card { background: linear-gradient(145deg, #ffffff, #faf5ff); border-radius: 20px; overflow: hidden; margin-bottom: 30px; transition: all 0.3s; border: 1px solid rgba(192, 132, 252, 0.3); cursor: pointer; }
+        .blog-card:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(192, 132, 252, 0.3); }
+        .blog-img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.3s; }
+        .blog-card:hover .blog-img { transform: scale(1.05); }
+        .blog-content { padding: 25px; }
+        .blog-date { color: #a855f7; font-size: 12px; }
+        .blog-title { color: #6d28d9; font-size: 24px; margin: 10px 0; }
+        .blog-excerpt { color: #7c3aed; }
+        .read-more { background: linear-gradient(135deg, #c084fc, #a855f7); color: white; border: none; padding: 8px 20px; border-radius: 40px; margin-top: 15px; transition: all 0.3s; }
+        .read-more:hover { transform: scale(1.05); }
+        footer { background: linear-gradient(135deg, #3d0b3d, #2d0b2d, #3d0b3d); color: #e8c8e8; text-align: center; padding: 40px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><i class="fas fa-spa"></i> ZenSpace</div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="classes.html"><i class="fas fa-chalkboard-user"></i> Classes</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title"><i class="fas fa-blog"></i> Wellness Blog</h1>
+        
+        <div class="row" id="blogContainer"></div>
+        
+        <!-- jQuery Pagination -->
+        <div class="d-flex justify-content-center mt-4" id="pagination"></div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-feather-alt"></i> Breathe. Live. Thrive.</p>
+        <p style="font-size: 12px;">ZenSpace | Bringing Peace to Every Life</p>
+    </footer>
+
+    <script>
+        const blogPosts = [
+            { id: 1, title: "5 Minute Morning Meditation", date: "May 15, 2025", excerpt: "Start your day with peace and clarity. Learn the simple 5-minute meditation technique that transforms your morning routine.", image: "https://images.pexels.com/photos/3823039/young-woman-in-lotus-position-meditating-at-home-3823039.jpg?auto=compress&w=600" },
+            { id: 2, title: "Benefits of Daily Yoga", date: "May 10, 2025", excerpt: "Discover how 20 minutes of daily yoga can reduce stress, improve flexibility, and boost your immune system.", image: "https://images.pexels.com/photos/8436482/woman-doing-yoga-at-home-8436482.jpg?auto=compress&w=600" },
+            { id: 3, title: "Sleep Hygiene Tips", date: "May 5, 2025", excerpt: "8 proven strategies to improve your sleep quality and wake up refreshed every morning.", image: "https://images.pexels.com/photos/3771102/woman-sleeping-peacefully-on-bed-3771102.jpg?auto=compress&w=600" },
+            { id: 4, title: "Mindful Eating Guide", date: "Apr 28, 2025", excerpt: "Learn to eat with awareness and transform your relationship with food.", image: "https://images.pexels.com/photos/1640777/healthy-eating-diet-eating-healthy-1640777.jpg?auto=compress&w=600" },
+            { id: 5, title: "Stress Management 101", date: "Apr 20, 2025", excerpt: "Simple techniques to manage daily stress and find inner calm.", image: "https://images.pexels.com/photos/40568/medical-appointment-doctor-healthcare-40568.jpg?auto=compress&w=600" },
+            { id: 6, title: "Gratitude Journaling", date: "Apr 15, 2025", excerpt: "How writing 3 things daily can rewire your brain for happiness.", image: "https://images.pexels.com/photos/3812747/handsome-man-meditating-in-nature-3812747.jpg?auto=compress&w=600" }
+        ];
+
+        $(document).ready(function() {
+            let currentPage = 1;
+            const postsPerPage = 3;
+
+            function displayBlogPosts() {
+                let start = (currentPage - 1) * postsPerPage;
+                let end = start + postsPerPage;
+                let paginatedPosts = blogPosts.slice(start, end);
+                
+                $("#blogContainer").empty();
+                
+                $.each(paginatedPosts, function(i, post) {
+                    let blogHtml = `
+                        <div class="col-md-4 mb-4">
+                            <div class="blog-card" data-id="${post.id}">
+                                <img class="blog-img" src="${post.image}" alt="${post.title}">
+                                <div class="blog-content">
+                                    <p class="blog-date"><i class="far fa-calendar-alt"></i> ${post.date}</p>
+                                    <h3 class="blog-title">${post.title}</h3>
+                                    <p class="blog-excerpt">${post.excerpt}</p>
+                                    <button class="read-more" onclick="showBlogDetails(${post.id})"><i class="fas fa-arrow-right"></i> Read More</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    $("#blogContainer").append(blogHtml);
+                });
+                
+                displayPagination();
+            }
+
+            function displayPagination() {
+                let totalPages = Math.ceil(blogPosts.length / postsPerPage);
+                let paginationHtml = '<nav><ul class="pagination">';
+                
+                paginationHtml += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}"><a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Previous</a></li>`;
+                
+                for(let i = 1; i <= totalPages; i++) {
+                    paginationHtml += `<li class="page-item ${currentPage === i ? 'active' : ''}"><a class="page-link" href="#" onclick="changePage(${i})">${i}</a></li>`;
+                }
+                
+                paginationHtml += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}"><a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a></li>`;
+                paginationHtml += '</ul></nav>';
+                
+                $("#pagination").html(paginationHtml);
+                
+                $(".page-link").css({
+                    "background": "#3d0b3d",
+                    "color": "#e8c8e8",
+                    "border": "1px solid #c084fc"
+                });
+                $(".page-item.active .page-link").css({
+                    "background": "linear-gradient(135deg, #c084fc, #a855f7)",
+                    "color": "white",
+                    "border": "none"
+                });
+            }
+            
+            displayBlogPosts();
+        });
+        
+        function changePage(page) {
+            if(page < 1) page = 1;
+            let totalPages = Math.ceil(blogPosts.length / 3);
+            if(page > totalPages) page = totalPages;
+            currentPage = page;
+            displayBlogPosts();
+        }
+        
+        function showBlogDetails(id) {
+            let post = blogPosts.find(p => p.id === id);
+            if(post) {
+                alert(`📖 ${post.title}\n\n${post.excerpt}\n\nPublished: ${post.date}\n\nVisit our classes page to learn more!`);
+            }
+        }
+    </script>
+</body>
+</html>

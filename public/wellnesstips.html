@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSpace | Wellness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://kit.fontawesome.com/0820e73b74.js" crossorigin="anonymous"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2d0b2d, #4a1a4a, #2d0b2d, #1a0a2e, #4a1a4a);
+            background-attachment: fixed;
+            padding-top: 80px;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #3d0b3d, #2d0b2d, #3d0b3d);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .logo {
+            color: #f0a0f0;
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #d98cd9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #e8c8e8;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 15px;
+            transition-property: background, color, transform;
+            transition-duration: 0.3s;
+            transition-timing-function: ease;
+        }
+
+        .nav-links a i {
+            margin-right: 8px;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            border-radius: 30px;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero-box {
+            background: linear-gradient(135deg, #ffffff, #faf5ff);
+            border-radius: 40px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition-property: transform, box-shadow;
+            transition-duration: 0.3s;
+            transition-timing-function: ease;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .hero-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 45px rgba(192, 132, 252, 0.25);
+        }
+
+        .hero-box h2 {
+            font-size: 42px;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .sun-circle {
+            width: 170px;
+            height: 170px;
+            background: radial-gradient(circle, #ffd700, #ffaa00, #ff8c00);
+            border-radius: 50%;
+            margin: 0 auto;
+            animation-name: breathe;
+            animation-duration: 6s;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.3);
+        }
+
+        @keyframes breathe {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .breath-text {
+            margin-top: 30px;
+            font-size: 20px;
+            color: #5b21b6;
+            font-weight: 500;
+        }
+
+        .cards-section {
+            margin-bottom: 50px;
+        }
+
+        .cards-section h3 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Playfair Display', serif;
+            color: #f0c8f0;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            width: 270px;
+            background: linear-gradient(145deg, #ffffff, #faf5ff);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition-property: transform, box-shadow;
+            transition-duration: 0.3s;
+            transition-timing-function: ease;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(192, 132, 252, 0.3);
+        }
+
+        .image-wrapper {
+            overflow: hidden;
+            height: 170px;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            transition-property: transform;
+            transition-duration: 0.3s;
+            transition-timing-function: ease;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h4 {
+            font-size: 20px;
+            color: #6d28d9;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #7c3aed;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .split-section {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .half-image {
+            flex: 1;
+            background: linear-gradient(145deg, #ffffff, #faf5ff);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition-property: transform;
+            transition-duration: 0.3s;
+            transition-timing-function: ease;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .half-image:hover {
+            transform: translateY(-5px);
+        }
+
+        .half-image h3 {
+            font-size: 26px;
+            color: #6d28d9;
+            margin-bottom: 15px;
+        }
+
+        .audio-player {
+            margin-top: 20px;
+        }
+
+        audio {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .side-content {
+            flex: 1;
+            background: linear-gradient(145deg, #ffffff, #faf5ff);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition-property: transform;
+            transition-duration: 0.3s;
+            transition-timing-function: ease;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .side-content:hover {
+            transform: translateX(5px);
+        }
+
+        .side-content h3 {
+            font-size: 26px;
+            color: #6d28d9;
+            margin-bottom: 20px;
+        }
+
+        .side-content p {
+            color: #7c3aed;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .guided-badge {
+            background: linear-gradient(135deg, #c084fc, #a855f7);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .side-content ul {
+            margin-left: 25px;
+            color: #7c3aed;
+        }
+
+        .side-content li {
+            margin: 10px 0;
+        }
+
+        /* About Us Section */
+        .about-section {
+            background: linear-gradient(145deg, #ffffff, #faf5ff);
+            border-radius: 35px;
+            padding: 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition-property: transform, box-shadow;
+            transition-duration: 0.3s;
+            transition-timing-function: ease;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .about-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 45px rgba(192, 132, 252, 0.25);
+        }
+
+        .about-section h2 {
+            font-size: 36px;
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-text p {
+            color: #5b21b6;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-text h3 {
+            color: #6d28d9;
+            font-size: 24px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .about-text ul {
+            margin-left: 25px;
+            color: #7c3aed;
+        }
+
+        .about-text li {
+            margin: 10px 0;
+            font-size: 15px;
+        }
+
+        .join-box {
+            flex: 1;
+            background: linear-gradient(135deg, #e9d5ff, #f3e8ff);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            transition-property: transform;
+            transition-duration: 0.3s;
+            transition-timing-function: ease;
+        }
+
+        .join-box:hover {
+            transform: scale(1.02);
+        }
+
+        .join-box h4 {
+            font-size: 24px;
+            color: #6d28d9;
+            margin-bottom: 15px;
+        }
+
+        .join-box p {
+            color: #7c3aed;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .join-btn {
+            background: linear-gradient(135deg, #c084fc, #a855f7);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition-property: transform, box-shadow;
+            transition-duration: 0.3s;
+            transition-timing-function: ease;
+        }
+
+        .join-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .contact-info {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .contact-info p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #a855f7;
+        }
+
+        .tooltip-demo {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .tooltip-demo .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: #a855f7;
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition-property: opacity;
+            transition-duration: 0.3s;
+            font-size: 12px;
+        }
+
+        .tooltip-demo:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #3d0b3d, #2d0b2d, #3d0b3d);
+            color: #e8c8e8;
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        footer hr {
+            width: 60%;
+            margin: 20px auto;
+            border: 1px solid #c084fc;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-content p {
+            font-size: 16px;
+        }
+
+        .footer-content i {
+            margin-right: 8px;
+            color: #d98cd9;
+        }
+
+        @media screen and (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            body {
+                padding-top: 110px;
+            }
+            
+            .hero-box h2 {
+                font-size: 28px;
+            }
+            
+            .sun-circle {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .cards-container {
+                gap: 15px;
+            }
+            
+            .split-section {
+                flex-direction: column;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .hero-box {
+                padding: 30px;
+            }
+            
+            .hero-box h2 {
+                font-size: 22px;
+            }
+            
+            .card {
+                width: 100%;
+            }
+            
+            .about-section {
+                padding: 30px;
+            }
+            
+            .about-section h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-spa"></i> ZenSpace
+        </div>
+        <div class="nav-links">
+            <a href="#"><i class="fas fa-home"></i> Home</a>
+            <a href="#about"><i class="fas fa-leaf"></i> About</a>
+            <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-box">
+            <h2>Breathe. Relax. Reconnect</h2>
+            <div class="sun-circle"></div>
+            <p class="breath-text">Follow the sun - Inhale as it grows, Exhale as it shrinks</p>
+            <div class="tooltip-demo">
+                <i class="fas fa-info-circle" style="color: #a855f7; margin-top: 20px; font-size: 20px;"></i>
+                <span class="tooltip-text">5 minutes of deep breathing reduces stress by 40%</span>
+            </div>
+        </div>
+
+        <div class="cards-section">
+            <h3>Daily Wellness Tips</h3>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="image-wrapper">
+                        <img class="card-image" src="Meditation.png" alt="Meditation">
+                    </div>
+                    <div class="card-content">
+                        <h4>Meditation</h4>
+                        <p>Start with 5 minutes of silence. Focus on your breath.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="image-wrapper">
+                        <img class="card-image" src="Yoga.png" alt="Yoga">
+                    </div>
+                    <div class="card-content">
+                        <h4>Yoga</h4>
+                        <p>Morning sun salutations energize body and mind.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="image-wrapper">
+                        <img class="card-image" src="Sleep.png" alt="Sleep">
+                    </div>
+                    <div class="card-content">
+                        <h4>Sleep</h4>
+                        <p>7-8 hours of quality sleep boosts immunity.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="image-wrapper">
+                        <img class="card-image" src="River.png" alt="Mindfulness">
+                    </div>
+                    <div class="card-content">
+                        <h4>Mindfulness</h4>
+                        <p>Stay present. One task at a time reduces anxiety.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="image-wrapper">
+                        <img class="card-image" src="Gratitude.png" alt="Gratitude">
+                    </div>
+                    <div class="card-content">
+                        <h4>Gratitude</h4>
+                        <p>Write three things you are grateful for every morning.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="image-wrapper">
+                        <img class="card-image" src="Walk.png" alt="Nature Walk">
+                    </div>
+                    <div class="card-content">
+                        <h4>Nature Walk</h4>
+                        <p>20 minutes in nature lowers cortisol levels.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="image-wrapper">
+                        <img class="card-image" src="Hydration.png" alt="Hydration">
+                    </div>
+                    <div class="card-content">
+                        <h4>Hydration</h4>
+                        <p>Drink 8 glasses of water for mental clarity.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="image-wrapper">
+                        <img class="card-image" src="Detox.png" alt="Digital Detox">
+                    </div>
+                    <div class="card-content">
+                        <h4>Digital Detox</h4>
+                        <p>One hour no screens before bedtime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="split-section">
+            <div class="half-image">
+                <h3><i class="fas fa-headphones"></i> Guided Meditation Audio</h3>
+                <p>10-minute mindfulness session</p>
+                <div class="audio-player">
+                    <audio controls>
+                        <source src="audio.mpeg.mp3" type="audio/mpeg">
+                        Your browser does not support audio.
+                    </audio>
+                    <audio controls>
+                        <source src="audio2.mpeg.mp3" type="audio/mpeg">
+                        Your browser does not support audio.
+                    </audio>
+                    <audio controls>
+                        <source src="audio3.mpeg.mp3" type="audio/mpeg">
+                        Your browser does not support audio.
+                    </audio>
+                </div>
+                <p style="margin-top: 18px; font-size: 14px; color: #7c3aed;"><i class="fas fa-music"></i> Calming nature sounds included</p>
+            </div>
+            <div class="side-content">
+                <span class="guided-badge"><i class="fas fa-star"></i> Today's Session</span>
+                <h3>Mindful Morning Routine</h3>
+                <p>Start your day with intention. This guided session helps you set positive affirmations, connect with your breath, and cultivate gratitude for the day ahead.</p>
+                <p><strong>What you will experience:</strong></p>
+                <ul>
+                    <li>2 minutes - Breath awareness</li>
+                    <li>5 minutes - Body scan meditation</li>
+                    <li>3 minutes - Gratitude practice</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- About Us Section -->
+        <div class="about-section" id="about">
+            <h2> About Us</h2>
+            <hr>
+            <br>
+            <div class="about-content">
+                <div class="about-text">
+                    <p><i class="fas fa-quote-left"></i> ZenSpace was founded with a simple yet powerful mission - to bring peace, calmness, and mindfulness into everyday life. We are a dedicated team of certified yoga instructors and meditation experts who believe that everyone deserves to live a stress-free and happy life.</p>
+                    
+                    <p>Our journey began when we realized how modern life has become overwhelming for many people. Stress, anxiety, and burnout have become common problems. That's why we created ZenSpace - to offer a sanctuary where you can reconnect with yourself, breathe deeply, and find inner peace.</p>
+                    
+                    <h3><i class="fas fa-hand-peace"></i> What We Offer</h3>
+                    <ul>
+                        <li> Guided meditation sessions for beginners and experts</li>
+                        <li> Yoga classes for all age groups</li>
+                        <li> Stress management techniques</li>
+                        <li> Mindfulness practices for daily life</li>
+                        <li> Breathing exercises to calm your mind</li>
+                    </ul>
+                    
+                    <h3><i class="fas fa-users"></i> Join Our Community</h3>
+                    <p>We welcome you to be a part of our growing family. Whether you are looking to reduce stress, improve your mental health, or simply find a few minutes of peace in your busy day - ZenSpace is here for you.</p>
+                    
+                    <p><strong>Together, let's reduce stress, spread positivity, and lead a happy, healthy, and peaceful life.</strong></p>
+                </div>
+                
+                <div class="join-box">
+                    <h4><i class="fas fa-chalkboard-user"></i> Join Our Classes</h4>
+                    <p>Virtual & Online Sessions Available</p>
+                    <button class="join-btn" onclick="alert('Thank you for your interest! Our team will contact you soon.')"><i class="fas fa-arrow-right"></i> Join Now</button>
+                    
+                    <div class="contact-info">
+                        <h4><i class="fas fa-address-card"></i> Contact Our Team</h4>
+                        <p><i class="fas fa-envelope"></i> Email: support@zenspace.com / zenspace2026@gmail.com</p>
+                        <p><i class="fas fa-phone-alt"></i> Phone: +91 87784 01432, +91 94891 98941</p>
+                        <p><i class="fas fa-clock"></i> Mon - Sat: 7 AM to 8 PM</p>
+                        <p><i class="fab fa-whatsapp"></i> WhatsApp: +91 87784 01432</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p><i class="fas fa-envelope"></i> Email: zenspace2026@gmail.com</p>
+            <p><i class="fas fa-phone-alt"></i> Contact: +91 87784 01432, +91 94891 98941</p>
+        </div>
+        
+        <hr>
+        
+        <p><i class="fas fa-feather-alt"></i> Breathe. Live. Thrive.</p>
+
+        <hr>
+
+        <p style="font-size: 12px; margin-top: 10px;"> ZenSpace | Bringing Peace to Every Life</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSpace | Contact Us</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://kit.fontawesome.com/0820e73b74.js" crossorigin="anonymous"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2d0b2d, #4a1a4a, #2d0b2d, #1a0a2e, #4a1a4a);
+            background-attachment: fixed;
+            padding-top: 80px;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #3d0b3d, #2d0b2d, #3d0b3d);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .logo {
+            color: #f0a0f0;
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #d98cd9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #e8c8e8;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a i {
+            margin-right: 8px;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            border-radius: 30px;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #f0c8f0;
+            margin-bottom: 40px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .contact-card {
+            background: linear-gradient(145deg, #ffffff, #faf5ff);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(192, 132, 252, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 50px;
+            color: #a855f7;
+            margin-bottom: 20px;
+        }
+
+        .contact-form {
+            background: linear-gradient(145deg, #ffffff, #faf5ff);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .contact-form h3 {
+            color: #6d28d9;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-control, .form-select {
+            background: #faf5ff;
+            border: 1px solid #c084fc;
+            color: #5b21b6;
+        }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: none;
+            border-color: #a855f7;
+        }
+
+        .form-label {
+            color: #6d28d9;
+            font-weight: 500;
+        }
+
+        .btn-send {
+            background: linear-gradient(135deg, #c084fc, #a855f7);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-send:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #3d0b3d, #2d0b2d, #3d0b3d);
+            color: #e8c8e8;
+            text-align: center;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        footer hr {
+            width: 60%;
+            margin: 20px auto;
+            border: 1px solid #c084fc;
+        }
+
+        @media screen and (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+            body { padding-top: 110px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><i class="fas fa-spa"></i> ZenSpace</div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="classes.html"><i class="fas fa-chalkboard-user"></i> Classes</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title"><i class="fas fa-envelope"></i> Contact Us</h1>
+        
+        <!-- Contact Cards -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-3">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <h3 style="color: #6d28d9;">Visit Us</h3>
+                    <p style="color: #7c3aed;">123 Wellness Street,<br>Bangalore, India - 560001</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt contact-icon"></i>
+                    <h3 style="color: #6d28d9;">Call Us</h3>
+                    <p style="color: #7c3aed;">+91 87784 01432<br>+91 94891 98941</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="contact-card">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <h3 style="color: #6d28d9;">Email Us</h3>
+                    <p style="color: #7c3aed;">support@zenspace.com<br>zenspace2026@gmail.com</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="contact-form">
+                    <h3><i class="fas fa-paper-plane"></i> Send us a Message</h3>
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" id="contactName" class="form-control" placeholder="Enter your name">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="contactEmail" class="form-control" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="contactPhone" class="form-control" placeholder="Enter your phone">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" id="contactSubject" class="form-control" placeholder="Enter subject">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea id="contactMessage" class="form-control" rows="5" placeholder="Write your message here..."></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn-send"><i class="fas fa-paper-plane"></i> Send Message</button>
+                            <button type="reset" class="btn-send ms-2" style="background: #7c3aed;" id="resetContact"><i class="fas fa-undo"></i> Reset</button>
+                        </div>
+                        <p id="contactMsg" class="text-center mt-3"></p>
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="contact-card" style="height: auto;">
+                    <h3 style="color: #6d28d9;"><i class="fab fa-whatsapp"></i> WhatsApp Us</h3>
+                    <p style="color: #7c3aed;">Click below to chat with our support team instantly</p>
+                    <a href="https://wa.me/918778401432" target="_blank" class="btn-send" style="text-decoration: none; display: inline-block;">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.56677264895!2d77.490853!3d12.953847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Info Summary -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="contact-card">
+                    <h3 style="color: #6d28d9;"><i class="fas fa-address-card"></i> Contact Our Team</h3>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <p><i class="fas fa-envelope"></i> support@zenspace.com</p>
+                        </div>
+                        <div class="col-md-3">
+                            <p><i class="fas fa-phone-alt"></i> +91 87784 01432</p>
+                        </div>
+                        <div class="col-md-3">
+                            <p><i class="fas fa-clock"></i> Mon - Sat: 7 AM - 8 PM</p>
+                        </div>
+                        <div class="col-md-3">
+                            <p><i class="fab fa-whatsapp"></i> +91 87784 01432</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-feather-alt"></i> Breathe. Live. Thrive.</p>
+        <hr>
+        <p style="font-size: 12px;">ZenSpace | Bringing Peace to Every Life</p>
+    </footer>
+
+    <script>
+        $(document).ready(function() {
+            // jQuery fade animation
+            $(".contact-card").each(function(index) {
+                $(this).css("opacity", "0").delay(index * 200).animate({opacity: 1}, 500);
+            });
+            
+            // Form validation
+            $("#contactForm").submit(function(e) {
+                e.preventDefault();
+                
+                let name = $("#contactName").val();
+                let email = $("#contactEmail").val();
+                let phone = $("#contactPhone").val();
+                let subject = $("#contactSubject").val();
+                let message = $("#contactMessage").val();
+                
+                if(name === "" || email === "" || phone === "" || subject === "" || message === "") {
+                    $("#contactMsg").html('<i class="fas fa-exclamation-circle"></i> Please fill all fields!').css("color", "#ff6b6b");
+                } else if(!email.includes("@") || !email.includes(".")) {
+                    $("#contactMsg").html('<i class="fas fa-envelope"></i> Please enter a valid email!').css("color", "#ff6b6b");
+                } else if(phone.length < 10 || isNaN(phone)) {
+                    $("#contactMsg").html('<i class="fas fa-phone"></i> Please enter a valid 10-digit phone number!').css("color", "#ff6b6b");
+                } else {
+                    $("#contactMsg").html(`✅ Thank you ${name}! Your message has been sent. Our team will reply to ${email} within 24 hours.`).css("color", "#6d28d9");
+                    $("#contactForm")[0].reset();
+                    
+                    // jQuery fade out message
+                    setTimeout(() => {
+                        $("#contactMsg").fadeOut(300, function() {
+                            $(this).text("").fadeIn(300);
+                        });
+                    }, 5000);
+                }
+            });
+            
+            // Reset button
+            $("#resetContact").click(function() {
+                $("#contactForm")[0].reset();
+                $("#contactMsg").html("").fadeOut();
+            });
+            
+            console.log("Contact page loaded successfully!");
+        });
+    </script>
+</body>
+</html>

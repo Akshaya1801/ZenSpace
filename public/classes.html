@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSpace | Our Classes</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://kit.fontawesome.com/0820e73b74.js" crossorigin="anonymous"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2d0b2d, #4a1a4a, #2d0b2d, #1a0a2e, #4a1a4a);
+            background-attachment: fixed;
+            padding-top: 80px;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #3d0b3d, #2d0b2d, #3d0b3d);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .logo {
+            color: #f0a0f0;
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #d98cd9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #e8c8e8;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a i {
+            margin-right: 8px;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            border-radius: 30px;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #f0c8f0;
+            margin-bottom: 40px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .class-card {
+            background: linear-gradient(145deg, #ffffff, #faf5ff);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            height: 100%;
+        }
+
+        .class-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(192, 132, 252, 0.3);
+        }
+
+        .class-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .class-card:hover .class-image {
+            transform: scale(1.05);
+        }
+
+        .image-wrapper {
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .class-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .class-title {
+            color: #6d28d9;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .class-desc {
+            color: #7c3aed;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .class-time {
+            color: #a855f7;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .class-days {
+            color: #5b21b6;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .enroll-btn {
+            background: linear-gradient(135deg, #c084fc, #a855f7);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .enroll-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .booking-form {
+            background: linear-gradient(145deg, #ffffff, #faf5ff);
+            border-radius: 25px;
+            padding: 40px;
+            margin-top: 40px;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .booking-form h3 {
+            color: #6d28d9;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-control, .form-select {
+            background: #faf5ff;
+            border: 1px solid #c084fc;
+            color: #5b21b6;
+        }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: none;
+            border-color: #a855f7;
+        }
+
+        .form-label {
+            color: #6d28d9;
+            font-weight: 500;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #3d0b3d, #2d0b2d, #3d0b3d);
+            color: #e8c8e8;
+            text-align: center;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        footer hr {
+            width: 60%;
+            margin: 20px auto;
+            border: 1px solid #c084fc;
+        }
+
+        @media screen and (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+            body { padding-top: 110px; }
+            .class-image, .image-wrapper {
+                height: 180px;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .class-image, .image-wrapper {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><i class="fas fa-spa"></i> ZenSpace</div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="classes.html"><i class="fas fa-chalkboard-user"></i> Classes</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title"><i class="fas fa-chalkboard-user"></i> Our Wellness Classes</h1>
+        
+        <div class="row" id="classesContainer"></div>
+        
+        <!-- Booking Form -->
+        <div class="booking-form" id="bookingSection">
+            <h3><i class="fas fa-calendar-check"></i> Book Your Class</h3>
+            <form id="bookingForm">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="bookingName" class="form-control" placeholder="Enter your name">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="bookingEmail" class="form-control" placeholder="Enter your email">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" id="bookingPhone" class="form-control" placeholder="Enter 10-digit number">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Select Class</label>
+                        <select id="bookingClass" class="form-select">
+                            <option value="Morning Meditation">Morning Meditation - 7:00 AM</option>
+                            <option value="Hatha Yoga">Hatha Yoga - 9:00 AM</option>
+                            <option value="Vinyasa Flow">Vinyasa Flow - 11:00 AM</option>
+                            <option value="Evening Mindfulness">Evening Mindfulness - 5:00 PM</option>
+                            <option value="Sleep Therapy">Sleep Therapy - 8:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Preferred Date</label>
+                        <input type="date" id="bookingDate" class="form-control">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Select Mode</label>
+                        <select id="bookingMode" class="form-select">
+                            <option value="Online">Online (Zoom)</option>
+                            <option value="In-Person">In-Person (Studio)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="enroll-btn"> Confirm Booking</button>
+                    <button type="reset" class="enroll-btn ms-2" style="background: #7c3aed;" id="resetBtn"> Reset</button>
+                </div>
+                <p id="bookingMsg" class="text-center mt-3"></p>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-feather-alt"></i> Breathe. Live. Thrive.</p>
+        <hr>
+        <p style="font-size: 12px;">ZenSpace | Bringing Peace to Every Life</p>
+    </footer>
+
+    <script>
+        // Classes Data with Images
+        const classes = [
+            { 
+                name: "Morning Meditation", 
+                time: "7:00 AM - 8:00 AM", 
+                days: "Mon, Wed, Fri", 
+                desc: "Start your day with guided meditation and breathing exercises to set a positive tone.",
+                image: "medita.jpeg"
+            },
+            { 
+                name: "Hatha Yoga", 
+                time: "9:00 AM - 10:30 AM", 
+                days: "Tue, Thu, Sat", 
+                desc: "Gentle yoga flows suitable for all levels. Improve flexibility and reduce stress.",
+                image: "hatha.jpeg"
+            },
+            { 
+                name: "Vinyasa Flow", 
+                time: "11:00 AM - 12:30 PM", 
+                days: "Mon, Wed, Fri", 
+                desc: "Dynamic flow connecting breath with movement. Build strength and mindfulness.",
+                image: "vinyasa.jpeg"
+            },
+            { 
+                name: "Evening Mindfulness", 
+                time: "5:00 PM - 6:00 PM", 
+                days: "Mon - Fri", 
+                desc: "Wind down your day with mindfulness practices and relaxation techniques.",
+                image: "mind.jpeg"
+            },
+            { 
+                name: "Sleep Therapy", 
+                time: "8:00 PM - 9:00 PM", 
+                days: "Tue, Thu", 
+                desc: "Guided relaxation and breathing exercises for better sleep quality.",
+                image: "sleepther.jpeg"
+            }
+        ];
+
+        $(document).ready(function() {
+            // Load classes dynamically using jQuery
+            $("#classesContainer").empty();
+            
+            $.each(classes, function(i, cls) {
+                let classHtml = `
+                    <div class="col-md-4 col-sm-6 mb-4">
+                        <div class="class-card">
+                            <div class="image-wrapper">
+                                <img class="class-image" src="${cls.image}" alt="${cls.name}">
+                            </div>
+                            <div class="class-content">
+                                <h3 class="class-title">${cls.name}</h3>
+                                <p class="class-desc">${cls.desc}</p>
+                                <p class="class-time"><i class="far fa-clock"></i> ${cls.time}</p>
+                                <p class="class-days"><i class="far fa-calendar-alt"></i> ${cls.days}</p>
+                                <button class="enroll-btn" onclick="selectClass('${cls.name}')"><i class="fas fa-arrow-right"></i> Enroll Now</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                $("#classesContainer").append(classHtml);
+            });
+            
+            // jQuery fade effect on booking form
+            $("#bookingSection").hide().fadeIn(800);
+        });
+        
+        // Function to select class
+        function selectClass(className) {
+            $("#bookingClass").val(className);
+            $('html, body').animate({
+                scrollTop: $("#bookingSection").offset().top - 100
+            }, 500);
+            $("#bookingSection").css("box-shadow", "0 0 20px rgba(168, 85, 247, 0.5)");
+            setTimeout(() => {
+                $("#bookingSection").css("box-shadow", "none");
+            }, 1000);
+        }
+        
+        // Form validation using jQuery
+        $("#bookingForm").submit(function(e) {
+            e.preventDefault();
+            
+            let name = $("#bookingName").val();
+            let email = $("#bookingEmail").val();
+            let phone = $("#bookingPhone").val();
+            let className = $("#bookingClass").val();
+            let date = $("#bookingDate").val();
+            let mode = $("#bookingMode").val();
+            
+            if(name === "" || email === "" || phone === "" || date === "") {
+                $("#bookingMsg").html('<i class="fas fa-exclamation-circle"></i> Please fill all fields!').css("color", "#ff6b6b");
+            } else if(!email.includes("@") || !email.includes(".")) {
+                $("#bookingMsg").html('<i class="fas fa-envelope"></i> Please enter a valid email!').css("color", "#ff6b6b");
+            } else if(phone.length < 10 || isNaN(phone)) {
+                $("#bookingMsg").html('<i class="fas fa-phone"></i> Please enter a valid 10-digit phone number!').css("color", "#ff6b6b");
+            } else {
+                $("#bookingMsg").html(`✅ Thank you ${name}! You're enrolled in ${className} (${mode} mode) on ${date}. Our team will contact you at ${email}.`).css("color", "#6d28d9");
+                $("#bookingForm")[0].reset();
+                
+                // jQuery animation on success
+                $("#bookingMsg").fadeIn(300).delay(5000).fadeOut(300);
+            }
+        });
+        
+        // Reset button
+        $("#resetBtn").click(function() {
+            $("#bookingForm")[0].reset();
+            $("#bookingMsg").html("").fadeOut();
+        });
+        
+        // Console log
+        console.log("Classes page loaded. Total classes available: " + classes.length);
+    </script>
+</body>
+</html>

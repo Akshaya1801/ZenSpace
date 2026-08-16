@@ -1,0 +1,15 @@
+{
+  "name": "zenspace",
+  "version": "1.0.0",
+  "description": "ZenSpace Wellness Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
